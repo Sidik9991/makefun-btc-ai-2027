@@ -95,4 +95,31 @@ against the proven winning pattern. Proceed to bundle/check/submit.
 
 ## Submit
 
-- (to fill: submission id, claim code, commit, stage, checks)
+**Status: BUILD COMPLETE — handed off to the parent session for bundle/check/submit.**
+Reason: the kit's own rule (RULES.txt + `bundle --help`): a Muse subagent
+cannot attach its own usage rows — they are written only once its run
+completes. Verified live: `muse.db` holds 0 usage rows for this subagent
+(ad21ade5…) and 2 rows for the parent (f0174f5d…); dry-run warns "0 usage
+rows attached … this entry will be rejected where transcripts are required".
+Bundling without them would produce a rejected entry, so no bundle/submit
+was attempted from this session.
+
+- Agent id (this subagent): `ad21ade5-56b8-445c-a1a9-bbd3fd6b0bcf`
+- Parent agent id: `f0174f5d-03b0-436c-94fb-964afc9bad20`
+- Usage rows still need attaching (parent: run the SELECT from
+  `bundle --help` with both agent ids, write to a .jsonl file).
+- Repo pushed: Sidik9991/makefun-btc-ai-2027, commit
+  93a5611c659d2fead5b372a6e788956bae703db1, ls-remote HEAD == local HEAD.
+- GitHub About verified: homepage = bounty page, topics ai/bitcoin/makefun,
+  description mentions make.fun.
+- Bundle (parent, after extracting usage rows):
+  `node kit/<kit>/cli/makefun.mjs bundle --repo . --out transcripts-btc-ai-2027.tar.gz --prompt-file prompt.txt --prompt-origin handed-off --prompt-via "watch cron run, james 2026-11-29 09:06 WIB sweep instruction: sapu bersih semua bounty" --harness muse --provider meta --model muse-spark-1.3 --effort default --muse-usage <usage-file> --mcp none`
+  (dry-run exit 0; sessions found: this session + parent session; system
+  prompt uploaded; instructions collected. Add `--mcp none` — dry-run listed
+  mcp_servers as the one missing run-record part.)
+- Check, then submit (parent):
+  `check --kit <kit-dir> --repo Sidik9991/makefun-btc-ai-2027 --transcripts transcripts-btc-ai-2027.tar.gz`
+  `submit --competition u-kestrel-forge-one-line-2027-the-bold-bitcoin-and-ai-4dab2a0f --source Sidik9991/makefun-btc-ai-2027 --commit 93a5611c659d2fead5b372a6e788956bae703db1 --title "One Line, 2027: The Bold Bitcoin and AI Call" --keypair wallet.json --bundle transcripts-btc-ai-2027.tar.gz`
+- Submit before the next blind-round cutoff 2026-12-06T01:22:38.666Z to be
+  judged in round 1; hard deadline 2026-12-06T17:25:00Z.
+- (to fill after submit: submission id, claim code, stage, checks)
